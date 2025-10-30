@@ -1,0 +1,22 @@
+<?php
+$allowed_origins = [
+    'https://example.com',
+    'https://mywebsite.com',
+    'http://localhost:3000' 
+];
+
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+
+if (in_array($origin, $allowed_origins)) {
+    header("Access-Control-Allow-Origin: $origin");
+    header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
+    header("Access-Control-Allow-Headers: Content-Type, Authorization");
+} else {
+    header("HTTP/1.1 403 Forbidden");
+    echo ;
+    exit;
+}
+echo json_encode([
+    "message" => " $origin"
+]);
+?>
